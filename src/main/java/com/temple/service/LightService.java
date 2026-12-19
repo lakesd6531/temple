@@ -86,4 +86,19 @@ public class LightService {
             return dto;
         }).toList();
     }
+
+    @Transactional
+    public Integer deleteLightReceipt(Integer receiptOid) {
+        if (receiptOid == null) {
+            throw new IllegalArgumentException("點燈收據 ID 不能為空");
+        }
+
+        LightItem item = lightItemRepository.findById(receiptOid)
+                .orElseThrow(() -> new IllegalArgumentException("找不到點燈收據 ID: " + receiptOid));
+
+        lightItemDetailRepository.deleteByLightItemOid(receiptOid);
+        lightItemRepository.delete(item);
+
+        return receiptOid;
+    }
 }

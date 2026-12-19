@@ -40,4 +40,9 @@ public class LightController {
     public ResponseEntity<List<LightItemDto>> findReceiptsByLight(@PathVariable("lightOid") Integer lightOid) {
         return ResponseEntity.status(HttpStatus.OK).body(lightService.findItemsByLightOid(lightOid));
     }
+
+    @DeleteMapping("/light/receipt/{receiptOid}")
+    public ResponseEntity<Integer> deleteReceipt(@PathVariable("receiptOid") Integer receiptOid) {
+        return ResponseEntity.status(HttpStatus.OK).body(lightService.deleteLightReceipt(receiptOid));
+    }
 }
