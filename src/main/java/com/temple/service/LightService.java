@@ -101,4 +101,24 @@ public class LightService {
 
         return receiptOid;
     }
+
+    @Transactional
+    public Integer deleteLight(Integer lightOid) {
+        if (lightOid == null) {
+            throw new IllegalArgumentException("年份 ID 不能為空");
+        }
+
+        Light light = lightRepository.findById(lightOid)
+                .orElseThrow(() -> new IllegalArgumentException("找不到點燈年份 ID: " + lightOid));
+
+        List<LightItem> items = lightItemRepository.findByLightOidOrderByDateDescOidDesc(lightOid);
+        if (!items.isEmpty()) {
+            List<Integer> itemOids = items.stream().map(LightItem::getOid).toList();
+            lightItemDetailRepository.deleteByLightItemOidIn(itemOids);
+            lightItemRepository.deleteByLightOid(lightOid);
+        }
+
+        lightRepository.delete(light);
+        return lightOid;
+    }
 }

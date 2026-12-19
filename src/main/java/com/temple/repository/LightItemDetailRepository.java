@@ -14,4 +14,6 @@ public interface LightItemDetailRepository extends JpaRepository<LightItemDetail
     List<LightItemDetail> findByLightItemOidInOrderByOidAsc(List<Integer> lightItemOids);
 
     void deleteByLightItemOid(Integer lightItemOid);
+
+    void deleteByLightItemOidIn(List<Integer> lightItemOids);
 }

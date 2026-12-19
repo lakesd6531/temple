@@ -10,4 +10,6 @@ import java.util.List;
 public interface LightItemRepository extends JpaRepository<LightItem, Integer> {
 
     List<LightItem> findByLightOidOrderByDateDescOidDesc(Integer lightOid);
+
+    void deleteByLightOid(Integer lightOid);
 }
