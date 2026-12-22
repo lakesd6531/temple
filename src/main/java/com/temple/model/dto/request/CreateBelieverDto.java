@@ -9,10 +9,8 @@ public class CreateBelieverDto {
     @NotNull
     private String name;
 
-    @NotNull
     private String phone;
 
-    @NotNull
     private String cellPhone;
 
     @NotNull

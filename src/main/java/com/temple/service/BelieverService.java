@@ -22,6 +22,7 @@ public class BelieverService {
     @Transactional
     public Integer createBeliever(CreateBelieverDto createBelieverDto) {
         Believer believer = believerMapper.toEntity(createBelieverDto);
+        normalizeContactFields(believer);
 
         return believerRepository.save(believer).getOid();
     }
@@ -42,8 +43,18 @@ public class BelieverService {
                 .orElseThrow(() -> new IllegalArgumentException("找不到信徒 ID: " + id));
 
         believerMapper.updateEntityFromDto(updateBelieverDto, believer);
+        normalizeContactFields(believer);
 
         return believerRepository.save(believer).getOid();
+    }
+
+    private void normalizeContactFields(Believer believer) {
+        if (believer.getPhone() == null) {
+            believer.setPhone("");
+        }
+        if (believer.getCellPhone() == null) {
+            believer.setCellPhone("");
+        }
     }
 
     @Transactional

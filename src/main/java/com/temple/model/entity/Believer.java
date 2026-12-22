@@ -27,13 +27,13 @@ public class Believer {
     /**
      * 聯絡電話
      */
-    @Column(name = "phone", nullable = false)
+    @Column(name = "phone")
     private String phone;
 
     /**
      * 行動電話
      */
-    @Column(name = "cell_phone", nullable = false)
+    @Column(name = "cell_phone")
     private String cellPhone;
 
     /**
